@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestion de budget</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <form id="form">
+        <input type="text" name="titre" id="titre" placeholder="Titre ..." />
+        <input
+          type="text"
+          name="montant"
+          id="montant"
+          placeholder="Montant ..."
+        />
+        <select name="categorie" id="categorie">
+          <option value="salaire">Salaire</option>
+          <option value="transport">Transport</option>
+          <option value="course">Courses</option>
+          <option value="alimentation">Alimentation</option>
+          <option value="loyer">Loyer</option>
+        </select>
+        <button type="submit" id="ajouter">Ajouter</button>
+      </form>
+      <div class="tri">
+        <label for="debut">A partir du :</label>
+        <input type="date" name="debut" id="debut" />
+
+        <label for="fin">Jusqu'au :</label>
+        <input type="date" name="fin" id="fin" />
+
+        <button id="filtrer">Filtrer</button>
+      </div>
+      <section class="trans">
+        <h2>Les transactions</h2>
+        <div id="transvide">Aucune transaction</div>
+        <table id="table" style="display: none">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Titre</th>
+              <th>Montant</th>
+              <th>Categorie</th>
+            </tr>
+          </thead>
+          <tbody id="corps"></tbody>
+        </table>
+      </section>
+      <div class="totalall">
+        <div class="bloc">Revenus : <span id="revenus"></span> XAF</div>
+        <div class="bloc">Dépenses : <span id="depenses"></span> XAF</div>
+        <div class="bloc">Solde : <span id="solde"></span> XAF</div>
+      </div>
+    </div>
+    <div class="copyr">Jacob Tech</div>
+  </body>
+  <script src="app.js"></script>
+</html>
